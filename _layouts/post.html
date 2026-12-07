@@ -1,33 +1,36 @@
 ---
 layout: default
 ---
-
-<head>
-  <link rel="stylesheet" href="{{ "/css/post.css" | prepend: site.baseurl }}">
-</head>
-
-<article class="post-container post-container--single" itemscope itemtype="http://schema.org/BlogPosting">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-meta">
-      <img src="/images/calendar.png" width="20px"/> 
-      <time datetime="{{page.date | date: date_to_xmlschema}}" itemprop="datePublished" class="post-meta__date date">{{page.date | date: "%F"}}</time>  
-
-      <span id="busuanzi_container_page_pv"> | 阅读：<span id="busuanzi_value_page_pv"></span>次</span>
-    </p>
+<article class="essay" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="page-header">
+    <div class="eyebrow">{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | uri_escape }}-ref">{{ tag }}</a>{% endfor %}</div>
+    <h1 itemprop="headline">{{ page.title }}</h1>
+    <div class="article-meta">
+      <span>首发 <time itemprop="datePublished" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time></span>
+      {% if page.updated %}<span>更新 <time itemprop="dateModified" datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: '%Y-%m-%d' }}</time></span>{% endif %}
+      <span itemprop="author">{{ site.author }}</span>
     </div>
+    {% if page.description %}<p class="abstract" itemprop="abstract">{{ page.description }}</p>{% endif %}
   </header>
-
-  {% if site.enableToc %}
-    <h2 class="post-title">目录</h2>
-    {% include toc.html html=content %}
+  {% if site.enableToc and page.toc != false %}
+  {% capture essay_toc %}{% include toc.html html=content sanitize=true h_max=3 %}{% endcapture %}
+  {% if essay_toc contains '<li' %}<details class="toc" open><summary>本文目录</summary><nav aria-label="文章目录">{{ essay_toc }}</nav></details>{% endif %}
   {% endif %}
-
-  <section class="post">
-    {{ content }}
-  </section>
-
+  {% capture image_prefix %}src="{{ '/images/' | relative_url }}{% endcapture %}
+  <div class="prose" itemprop="articleBody">{{ content | replace: 'src="/images/', image_prefix }}</div>
+  {% assign related_count = 0 %}
+  {% capture related %}
+    {% for candidate in site.posts %}
+      {% if candidate.url == page.url %}{% continue %}{% endif %}
+      {% assign shared = false %}
+      {% for tag in page.tags %}{% if candidate.tags contains tag %}{% assign shared = true %}{% endif %}{% endfor %}
+      {% if shared %}<li><a href="{{ candidate.url | relative_url }}">{{ candidate.title }}</a></li>{% assign related_count = related_count | plus: 1 %}{% endif %}
+      {% if related_count == 3 %}{% break %}{% endif %}
+    {% endfor %}
+  {% endcapture %}
+  {% if related_count > 0 %}<aside class="related"><h2>继续阅读</h2><ul>{{ related }}</ul></aside>{% endif %}
+  <nav class="post-navigation" aria-label="相邻文章">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>上一篇</small>{{ page.previous.title }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>下一篇</small>{{ page.next.title }}</a>{% endif %}
+  </nav>
 </article>
-
-{% include new-old.html %}
-{% include comments.html %}

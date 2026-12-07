@@ -1,0 +1,13 @@
+---
+layout: page
+permalink: /search/
+title: 搜索
+description: 查找文章标题、主题与正文。
+---
+<form class="search-form" role="search" action="{{ '/search/' | relative_url }}">
+<label for="search-input">关键词</label>
+<div><input id="search-input" type="search" name="q" autocomplete="off" placeholder="例如：强化学习、Linux、机器人"><button type="submit">搜索</button></div>
+</form>
+<p id="search-status" role="status" aria-live="polite">输入关键词开始搜索。</p>
+<ul id="search-results" class="search-results" data-index="{{ '/search.json' | relative_url }}"></ul>
+<noscript><p>搜索需要 JavaScript。也可以浏览<a href="{{ '/archive/' | relative_url }}">完整归档</a>或<a href="{{ '/tags/' | relative_url }}">主题索引</a>。</p></noscript>

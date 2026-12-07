@@ -1,12 +1,11 @@
 ---
 layout: page
-title : 博文-时间倒叙
-header : 所有文章
-group: navigation
+permalink: /archive/
+title: 文章归档
+description: 按时间回看，沿着问题继续探索。
 ---
-{% include JB/setup %}
-
-{% assign posts_collate = site.posts %}
-<div class="page card">
-{% include JB/posts_collate %}
-</div>
+{% assign years = site.posts | group_by_exp: 'post', "post.date | date: '%Y'" %}
+{% for year in years %}
+<section class="archive-year"><h2>{{ year.name }} <small>{{ year.items | size }} 篇</small></h2>
+<ul class="article-list">{% for post in year.items %}<li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m-%d' }}</time><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>{% endfor %}</ul></section>
+{% endfor %}

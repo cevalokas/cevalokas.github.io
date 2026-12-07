@@ -1,7 +1,22 @@
-<script type="text/javascript" src="//code.jquery.com/jquery-1.11.3.min.js"></script>
-<script type="text/javascript" src="/js/main.js"></script>
-
-<script type="text/javascript" src="/js/highlight.pack.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
-
-
+<script defer src="{{ '/js/notebook.js' | relative_url }}"></script>
+{% if page.layout == 'post' and page.math != false %}
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+    startup: {
+      ready: function () {
+        // Convert kramdown math output for MathJax 3.
+        document.querySelectorAll('script[type^="math/tex"]').forEach(function (node) {
+          var display = node.type.indexOf('mode=display') !== -1;
+          var replacement = document.createElement(display ? 'div' : 'span');
+          replacement.textContent = (display ? '\\[' : '\\(') + node.textContent + (display ? '\\]' : '\\)');
+          node.replaceWith(replacement);
+        });
+        MathJax.startup.defaultReady();
+      }
+    }
+  };
+</script>
+<script defer src="{{ site.mathjax_url }}"></script>
+{% endif %}

@@ -1,34 +1,35 @@
 ---
 layout: default
 ---
-
-<div class="main-post-list hidden">
-
-  <ol class="post-list">
-    {% for post in paginator.posts %}
-    <li>
-      <h2 class="post-list__post-title post-title"><a href="{{ post.url }}" title="访问 {{ post.title }}">{{ post.title }}</a></h2>
-      <p class="excerpt">{{ post.content | strip_html | strip_newlines | truncate: 250 }}&hellip;</p>
-      <div class="post-list__meta">        
-        <time datetime="{{post.date | date: date_to_xmlschema}}" class="post-list__meta--date date">
-          <img src="/images/calendar.png" width="20px" /> 
-          {{ post.date | date: "%F"}}</time> 
-        <div class = "tag-img-icon">
-          <img src="/images/tag-icon.svg" width="20px" /> 
-        </div>
-        <a href="/tags">
-          <div class = "post-list-icon-mate">
-            <span class="post-list__meta--tags-right">{{ post.tags }}</span>
-          </div>
-          <div class = "post-list-small-mate">
-          <a class="btn-border-small" href={{ post.url }}>阅读全文 » </a>
-          </div>
-      </div>
-      <hr class="post-list__divider" />
-    </li>
+{% if paginator.page == 1 %}
+<header class="home-intro">
+  <p class="eyebrow">CEVALOKAS / 个人写作</p>
+  <h1>文章与笔记</h1>
+  <p class="intro-text">关注机器学习、机器人与计算机系统。<br>记录学习过程，整理个人思考，分享工具与实践。</p>
+  <p class="intro-links"><a href="{{ '/about/' | relative_url }}">关于我</a><span aria-hidden="true"> / </span><a href="{{ '/feed.xml' | relative_url }}">订阅更新</a></p>
+</header>
+<section class="home-section" aria-labelledby="selected-title">
+  <div class="section-heading"><h2 id="selected-title">从这里开始</h2><span>几篇阅读入口</span></div>
+  <ul class="featured-list">
+    {% for entry in site.data.featured %}
+    {% assign post = site.posts | where: 'path', entry.path | first %}
+    {% if post %}<li><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ entry.note }}</p></li>{% endif %}
     {% endfor %}
-  </ol>
-
+  </ul>
+</section>
+<section class="home-section" aria-labelledby="topics-title">
+  <div class="section-heading"><h2 id="topics-title">按主题阅读</h2><a href="{{ '/tags/' | relative_url }}">全部主题</a></div>
+  <div class="topic-grid">
+    {% for topic in site.data.topics %}
+    <section><h3>{{ topic.title }}</h3><p>{{ topic.description }}</p><ul>
+      {% for tag in topic.tags %}<li><a href="{{ '/tags/' | relative_url }}#{{ tag | uri_escape }}-ref">{{ tag }}</a><span>{{ site.tags[tag] | size }}</span></li>{% endfor %}
+    </ul></section>
+    {% endfor %}
+  </div>
+</section>
+{% else %}<header class="page-header"><p class="eyebrow">文章与笔记</p><h1>更早的文章</h1></header>{% endif %}
+<section class="home-section" aria-labelledby="recent-title">
+  <div class="section-heading"><h2 id="recent-title">{% if paginator.page == 1 %}最近发布{% else %}文章列表{% endif %}</h2><a href="{{ '/archive/' | relative_url }}">完整归档</a></div>
+  <ul class="article-list">{% for post in paginator.posts %}<li><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time><div><a href="{{ post.url | relative_url }}">{{ post.title }}</a><span class="list-tags">{{ post.tags | join: ' · ' }}</span></div></li>{% endfor %}</ul>
   {% include pagination.html %}
-
-</div>
+</section>

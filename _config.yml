@@ -1,51 +1,25 @@
-# Basic
 title: cevalokas
-subtitle: personal website
-description: Not because they are easy, but because they are hard.
-# 头像里面的标题
-avatarTitle: cevalokas
-# 头像里面的描述
-avatarDesc: cyber security / robotics / deep learning
-url: "https://github.com/cevalokas"
-
-# 博客是否自动生成目录，false为不生成
-enableToc: true
-
-# # Comment
-# comment:
-#     # livere: MTAyMC81MDk5NC8yNzQ3Ng  # https://www.livere.com
-#     disqus: leopard
-#     # uyan: 2143225  # 有言id,登录有言官网申请
-
-# Social
-social:
-    github: cevalokas
-
-
+author: cevalokas
+description: 记录学习过程，整理个人思考，分享工具与实践。
+url: "https://cevalokas.github.io"
+baseurl: ""
+lang: zh-CN
+timezone: Asia/Shanghai
 permalink: /:year/:month/:title/
-# Format
+markdown: kramdown
 highlighter: rouge
-
-textColor: #FF0000
-
-# supported colors: blue, green, purple, red, orange or slate. If you need clear, leave it empty.
-cover_color: clear
-
-# The blog button should not be removed.
-blog_button:
-# - {title: 博文列表, description: archive, url: '/archive'}   
-    title: 博客主页
-
-# Navigation buttons in the front page.s
+enableToc: true
+plugins: [jekyll-paginate, jekyll-sitemap]
+paginate: 8
+paginate_path: "/page/:num/"
 nav:
-    - {title: 博文列表, description: archive, url: '/archive'}   
-    - {title: 标签, description: tags, url: '/tags'}      
-    - {title: Github主页, description: None, url: "https://github.com/cevalokas"}   
-    - {title: 关于我, description: about, url: '/about'}  
-
-# Pagination
-gems: [jekyll-paginate,jekyll-sitemap]
-paginate: 20
-paginate_path: "page/:num/"
-
-
+  - {title: 文章, url: "/archive/"}
+  - {title: 主题, url: "/tags/"}
+  - {title: 关于, url: "/about/"}
+  - {title: 搜索, url: "/search/"}
+social:
+  github: cevalokas
+  email: valoka404@gmail.com
+# Optional external math renderer; can also use a locally hosted copy.
+mathjax_url: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"
+exclude: [AGENTS.md, README.md, Gemfile, Gemfile.lock, Rakefile, tools, scripts, tests, vendor, node_modules, .bundle, .vscode, .sass-cache, .jekyll-cache]

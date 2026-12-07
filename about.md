@@ -1,5 +1,6 @@
 ---
 layout: page
+permalink: /about/
 title: 关于我
 ---
 
@@ -14,11 +15,11 @@ title: 关于我
 
 # 此博客
 
-由GitHub托管的静态网页，基于Jekyll构建。
+这是我的个人写作站，用来持续整理技术实践与思考。
 
 用来整理个人思考，分享工具教程，记录学习过程。
 
-不定时抽风式更新。
+文章与笔记会随学习和实践逐步补充。你可以通过 [RSS]({{ '/feed.xml' | relative_url }}) 订阅新文章，也可以从[主题索引]({{ '/tags/' | relative_url }})开始阅读。
 
 
 # github
